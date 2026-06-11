@@ -1,0 +1,172 @@
+# Test your FastAPI endpoints
+
+GET http://127.0.0.1:8000/
+Accept: application/json
+
+###
+
+GET http://127.0.0.1:8000/hello/User
+Accept: application/json
+
+###
+GET http://127.0.0.1:8000/mail/test?email=964687160@qq.com
+Accept: application/json
+
+###
+GET http://127.0.0.1:8000/auth/code?email=964687160@qq.com
+Accept: application/json
+
+###
+POST 127.0.0.1:8000/auth/register
+Content-Type: application/json
+
+{
+  "email":"964687160@qq.com",
+  "username": "xuda",
+  "password": "111111",
+  "confirm_password": "111111",
+  "code": "3051"
+}
+
+###
+POST http://127.0.0.1:8000/auth/login
+Content-Type: application/json
+
+{
+   "email":"964687160@qq.com",
+   "password": "111111"
+}
+
+###
+POST http://127.0.0.1:8000/name
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOjEsInN1YiI6IjEifQ.A4ut3_tk9CBnOR8eyCzvbUErNpNhWfPVAOMQFOlavhM
+
+{
+  "surname": "张",
+  "length": "两字",
+  "gender": "男",
+  "other": "要尽量大气一点"
+}
+
+###
+POST http://127.0.0.1:8000/name/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOjEsInN1YiI6IjEifQ.A4ut3_tk9CBnOR8eyCzvbUErNpNhWfPVAOMQFOlavhM
+
+{
+  "category": "企业名",
+  "surname": "",
+  "length": "两字",
+  "gender": "不限",
+  "other": "一家做环保新材料的初创公司",
+  "exclude": []
+}
+
+###
+POST http://127.0.0.1:8000/name/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOjEsInN1YiI6IjEifQ.A4ut3_tk9CBnOR8eyCzvbUErNpNhWfPVAOMQFOlavhM
+
+{
+  "category": "企业名",
+  "surname": "",
+  "length": "两字",
+  "gender": "不限",
+  "other": "我们要推出一款全新的AI智能硬件，希望能起个好名字",
+  "exclude": []
+}
+
+
+### 第一轮：首次起名
+POST http://127.0.0.1:8000/name/generate
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOjEsInN1YiI6IjEifQ.A4ut3_tk9CBnOR8eyCzvbUErNpNhWfPVAOMQFOlavhM
+
+{
+  "category": "企业名",
+  "surname": "",
+  "length": "两字",
+  "gender": "不限",
+  "other": "一家做环保新材料的初创公司",
+  "exclude": []
+}
+
+### 2. 第二轮：带着意见微调
+POST http://127.0.0.1:8000/name/feedback
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOjEsInN1YiI6IjEifQ.A4ut3_tk9CBnOR8eyCzvbUErNpNhWfPVAOMQFOlavhM
+
+{
+  "thread_id": "83ff0cdb-35f7-42de-9bc9-45888531c0e9",
+  "category": "企业名",
+  "feedback": "我喜欢上一轮生成的‘熠新’这个名字。请保留它，并以此为基调，把其他4个名字的第一个字全部换成五行属‘火’的字。"
+}
+
+### 3. 第三轮：重启服务器后的微调
+POST http://127.0.0.1:8000/name/feedback
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOjEsInN1YiI6IjEifQ.A4ut3_tk9CBnOR8eyCzvbUErNpNhWfPVAOMQFOlavhM
+
+{
+  "thread_id": "83ff0cdb-35f7-42de-9bc9-45888531c0e9",
+  "category": "企业名",
+  "feedback": "这次请把除了‘熠新’之外的4个名字，第二个字全部换成表示‘科技感’的字。"
+}
+
+###
+GET http://127.0.0.1:8000/auth/getData
+Content-Type: application/json
+
+###
+### 测试文件上传接口
+POST http://127.0.0.1:8000/knowledge/upload
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOjEsInN1YiI6IjEifQ.A4ut3_tk9CBnOR8eyCzvbUErNpNhWfPVAOMQFOlavhM
+
+--WebAppBoundary
+Content-Disposition: form-data; name="file"; filename="company_rules.txt"
+Content-Type: text/plain
+
+< ./company_rules.txt
+--WebAppBoundary--
+
+### 后台管理员登录
+POST http://127.0.0.1:8000/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "123456"
+}
+
+### 后台：用户列表（替换为管理员 token）
+GET http://127.0.0.1:8000/admin/users?page=1&page_size=20
+Authorization: Bearer {{admin_token}}
+
+### 后台：按关键字搜索用户
+GET http://127.0.0.1:8000/admin/users?keyword=admin
+Authorization: Bearer {{admin_token}}
+
+### 后台：查看用户详情
+GET http://127.0.0.1:8000/admin/users/1
+Authorization: Bearer {{admin_token}}
+
+### 后台：禁用普通用户
+PATCH http://127.0.0.1:8000/admin/users/2
+Content-Type: application/json
+Authorization: Bearer {{admin_token}}
+
+{
+  "is_active": false
+}
+
+### 后台：启用普通用户并设为管理员
+PATCH http://127.0.0.1:8000/admin/users/2
+Content-Type: application/json
+Authorization: Bearer {{admin_token}}
+
+{
+  "is_active": true,
+  "is_admin": true
+}
